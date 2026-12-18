@@ -975,7 +975,8 @@ class UNL_MediaHub_Manager_PostHandler
 
         // Validate file mime type
         $mimeType = mime_content_type($_FILES['caption_file']['tmp_name']);
-        if ($mimeType !== 'text/plain') {
+        // Some reason some linux versions see SRT files as `application/x-subrip`
+        if ($mimeType !== 'text/plain' && $mimeType !== 'application/x-subrip') {
             throw new Exception('Invalid Caption File', 400);
         }
 
