@@ -243,22 +243,13 @@
                 </fieldset>
             </form>
             <script>
-                
                 const caption_active_form = document.getElementById('caption_active_form');
-                const more_options_fieldset = document.getElementById('more-options-fieldset');
 
-                window.addEventListener('inlineJSReady', function() {
-                    more_options_fieldset.addEventListener('ready', () => {
-                        const radio_buttons = document.querySelectorAll('input[type="radio"][form="caption_active_form"]');
-
-                        radio_buttons.forEach((radio_button) => {
-                            radio_button.addEventListener('input', () => {
-                                caption_active_form.submit();
-                            });
-                        });
-                    });
-
-                }, false);
+                document.addEventListener('input', (event) => {
+                    if (event.target.getAttribute('form') === 'caption_active_form') {
+                        caption_active_form.submit();
+                    }
+                });
             </script>
             <p class="dcf-txt-xs">
                 You may copy any track, edit any copied track, and
